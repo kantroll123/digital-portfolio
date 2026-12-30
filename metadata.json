@@ -1,0 +1,6 @@
+{
+  "name": "Hồ sơ số — Portfolio Cá nhân",
+  "description": "Portfolio kỹ thuật số tương tác gồm Trang chủ, Giới thiệu bản thân, 6 Dự án thành phần và Tổng kết cho học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
