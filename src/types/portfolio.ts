@@ -34,6 +34,7 @@ export interface EvidencePdfMeta {
   name: string;
   size: number;
   updatedAt: string;
+  url?: string;
 }
 
 export interface ProjectItem {

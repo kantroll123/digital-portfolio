@@ -186,10 +186,10 @@ export function PdfEvidenceCard({
     return { loadingTask, doc };
   }, []);
 
-  // Load saved PDF from IndexedDB when switching projects
+  // Load bundled static PDF URL (or fallback to IndexedDB) when switching projects
   useEffect(() => {
     let cancelled = false;
-    let localUrl: string | null = null;
+    let objectUrl: string | null = null;
 
     setError(null);
     setCurrentPage(1);
@@ -200,38 +200,54 @@ export function PdfEvidenceCard({
     const hydrate = async () => {
       setLoading(true);
       try {
-        const record = await loadProjectPdf(projectId);
+        let buffer: ArrayBuffer | null = null;
+        let nextDownloadUrl: string | null = null;
+        let nextMeta: EvidencePdfMeta | null = evidencePdf ?? null;
+
+        if (evidencePdf?.url) {
+          const response = await fetch(evidencePdf.url);
+          if (!response.ok) {
+            throw new Error(`Không thể tải tệp PDF (${response.status}).`);
+          }
+          buffer = await response.arrayBuffer();
+          nextDownloadUrl = evidencePdf.url;
+        } else {
+          const record = await loadProjectPdf(projectId);
+          if (cancelled) return;
+          if (record) {
+            buffer = await record.blob.arrayBuffer();
+            objectUrl = URL.createObjectURL(record.blob);
+            nextDownloadUrl = objectUrl;
+            nextMeta = {
+              name: record.name,
+              size: record.size,
+              updatedAt: record.updatedAt,
+            };
+          }
+        }
+
         if (cancelled) return;
-        if (!record) {
+        if (!buffer) {
           destroyCurrentTask();
           setPdfDoc(null);
-          setPdfBlobUrl((prev) => {
-            if (prev) URL.revokeObjectURL(prev);
-            return null;
-          });
+          setPdfBlobUrl(null);
           return;
         }
-        const { loadingTask, doc } = await loadFromBlob(record.blob);
+
+        const loadingTask = pdfjsLib.getDocument({ data: buffer });
+        const doc = await loadingTask.promise;
         if (cancelled) {
           void loadingTask.destroy().catch(() => {});
           return;
         }
         destroyCurrentTask();
         loadingTaskRef.current = loadingTask;
-        localUrl = URL.createObjectURL(record.blob);
         setPdfDoc(doc);
-        setPdfBlobUrl((prev) => {
-          if (prev) URL.revokeObjectURL(prev);
-          return localUrl;
-        });
-        setMeta({
-          name: record.name,
-          size: record.size,
-          updatedAt: record.updatedAt,
-        });
+        setPdfBlobUrl(nextDownloadUrl);
+        if (nextMeta) setMeta(nextMeta);
       } catch {
         if (!cancelled) {
-          setError('Không thể mở tệp PDF đã lưu. Vui lòng tải lại tệp mới.');
+          setError('Không thể mở tệp PDF đính kèm. Bạn có thể thử tải lại trang.');
         }
       } finally {
         if (!cancelled) setLoading(false);
@@ -242,12 +258,10 @@ export function PdfEvidenceCard({
 
     return () => {
       cancelled = true;
-      if (localUrl) URL.revokeObjectURL(localUrl);
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
       destroyCurrentTask();
     };
-    // Hydrate strictly when switching projects; uploads update local state directly
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projectId, destroyCurrentTask, loadFromBlob]);
+  }, [projectId, evidencePdf?.url, evidencePdf?.name, evidencePdf?.size, evidencePdf?.updatedAt, destroyCurrentTask, loadFromBlob]);
 
   // Close fullscreen modal on Escape
   useEffect(() => {

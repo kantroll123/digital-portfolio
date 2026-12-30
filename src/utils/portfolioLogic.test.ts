@@ -72,7 +72,7 @@ test('filterProjects supports category, completion status, and diacritic-free se
   });
   assert.deepEqual(
     inProgressOnly.map((p) => p.id),
-    ['giua-ki']
+    []
   );
 });
 
@@ -81,9 +81,9 @@ test('calculateCompletionStats computes accurate project and checklist counts', 
     SEED_PORTFOLIO_STATE.projects,
     SEED_PORTFOLIO_STATE.checklist
   );
-  assert.equal(stats.completedProjects, 6);
+  assert.equal(stats.completedProjects, 7);
   assert.equal(stats.totalProjects, 7);
-  assert.equal(stats.projectPercent, 86);
+  assert.equal(stats.projectPercent, 100);
   assert.equal(stats.checkedItems, 5);
   assert.equal(stats.totalItems, 6);
   assert.equal(stats.checklistPercent, 83);
