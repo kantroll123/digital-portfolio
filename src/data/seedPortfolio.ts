@@ -10,8 +10,8 @@ export const SEED_PORTFOLIO_STATE: PortfolioState = {
   profile: {
     fullName: 'Cấn Nam Khánh',
     studentId: '26000891',
-    className: 'QHT8',
-    faculty: 'Khoa học Tự nhiên',
+    className: 'K71',
+    faculty: 'Công nghệ bán dẫn',
     university: 'Trường Đại học Khoa học Tự nhiên — ĐHQGHN',
     email: '26000891@hus.edu.vn',
     courseName: 'Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo',
@@ -19,7 +19,7 @@ export const SEED_PORTFOLIO_STATE: PortfolioState = {
     heroTitle: 'Hồ sơ năng lực số và ứng dụng AI trong học tập',
     heroLead:
       'Tổng hợp 7 bài tập thực hành về công nghệ số và ứng dụng AI trong học tập.',
-    bio: 'Sinh viên lớp QHT8 — Trường Đại học Khoa học Tự nhiên, ĐHQGHN. Tôi xây dựng Portfolio này để hệ thống hóa kỹ năng làm việc số, các báo cáo thực hành và dự án nhóm ứng dụng AI có trách nhiệm.',
+    bio: 'Sinh viên lớp K71-Công nghệ bán dẫn — Trường Đại học Khoa học Tự nhiên, ĐHQGHN. Tôi xây dựng Portfolio này để hệ thống hóa kỹ năng làm việc số, các báo cáo thực hành và dự án nhóm ứng dụng AI có trách nhiệm.',
     learningGoals: [
       'Tổ chức tệp tin, thư mục và đặt tên chuẩn hóa.',
       'Tìm kiếm học thuật chính xác, đánh giá nguồn theo CRAAP.',
@@ -402,9 +402,9 @@ export const SEED_PORTFOLIO_STATE: PortfolioState = {
     },
     {
       id: 'c-6',
-      label: 'Cập nhật tên thật & ảnh (tùy chọn)',
-      detail: 'Nhấn “Chỉnh sửa hồ sơ” hoặc “Tải ảnh của bạn”.',
-      checked: false,
+      label: 'Cập nhật tên thật & ảnh',
+      detail: 'Đã gắn ảnh chân dung và thông tin chính thức.',
+      checked: true,
     },
   ],
 };

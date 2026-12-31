@@ -84,9 +84,9 @@ test('calculateCompletionStats computes accurate project and checklist counts', 
   assert.equal(stats.completedProjects, 7);
   assert.equal(stats.totalProjects, 7);
   assert.equal(stats.projectPercent, 100);
-  assert.equal(stats.checkedItems, 5);
+  assert.equal(stats.checkedItems, 6);
   assert.equal(stats.totalItems, 6);
-  assert.equal(stats.checklistPercent, 83);
+  assert.equal(stats.checklistPercent, 100);
 });
 
 test('validateAcademicFileName accepts valid naming convention and flags issues', () => {

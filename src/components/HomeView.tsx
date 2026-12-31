@@ -95,7 +95,7 @@ export function HomeView({
             <div>
               <dt className="text-xs font-medium text-ink-subtle">Lớp &amp; Khoa</dt>
               <dd className="mt-0.5 text-sm font-semibold text-ink">
-                {profile.className} · {profile.faculty}
+                {profile.className}-{profile.faculty}
               </dd>
             </div>
             <div className="min-w-0">

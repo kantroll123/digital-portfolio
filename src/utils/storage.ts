@@ -2,7 +2,7 @@ import { SEED_PORTFOLIO_STATE } from '../data/seedPortfolio';
 import type { PortfolioState } from '../types/portfolio';
 import { validateImportedState } from './portfolioLogic';
 
-export const STORAGE_KEY = 'portfolio_so_cnsai_v2_final';
+export const STORAGE_KEY = 'portfolio_so_cnsai_v3_final';
 
 export function loadPortfolioState(): PortfolioState {
   if (typeof window === 'undefined') {
